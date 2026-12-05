@@ -88,6 +88,9 @@ jobs:
         with:
           context: .
           file: app/Dockerfile
+          # Refresh base images and runtime packages while caching compilation.
+          pull: true
+          no-cache-filters: runtime
           platforms: linux/amd64
           load: true
           tags: evakage:scan
