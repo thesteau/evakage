@@ -21,6 +21,8 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags=
 
 FROM alpine:3.24 AS runtime
 # The base image already ships ca-certificates-bundle for outbound TLS.
+# Install security fixes published since the base image was built.
+RUN apk upgrade --no-cache
 RUN addgroup -g 1000 evakage && adduser -D -u 1000 -G evakage evakage && \
     mkdir -p /home/node/evakage-accounts && chown 1000:1000 /home/node/evakage-accounts
 
